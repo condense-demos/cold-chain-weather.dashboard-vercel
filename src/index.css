@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand: #ffc933;
+  --color-brand-soft: #fff6d6;
+  --color-ink: #111827;
+}
+
+body { background: #f4f5f7; color: #111827; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+
+.card { background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05); }
+.tile { background: #f3f4f6; border-radius: 1rem; }
+.btn-brand { background: #ffc933; color: #111827; font-weight: 700; border-radius: .9rem; box-shadow: 0 4px 12px rgba(255,201,51,.45); }
+
+.leaflet-container { background: #e5e7eb; font-family: inherit; border-radius: 1rem; }
+.leaflet-tooltip { border-radius: .6rem; border: none; box-shadow: 0 6px 20px rgba(17,24,39,.18); color: #111827; }
+
+.truck-pin { position: relative; width: 36px; height: 36px; }
+.truck-pin .dot { position: absolute; inset: 5px; border-radius: 9999px; border: 3px solid white; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: white; box-shadow: 0 3px 10px rgba(17,24,39,.35); }
+.truck-pin .ring { position: absolute; inset: 0; border-radius: 9999px; opacity: .45; animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+.truck-pin.selected .dot { outline: 3px solid #ffc933; outline-offset: 2px; }
+@keyframes ping { 75%, 100% { transform: scale(1.9); opacity: 0; } }
+.hazard-pulse { animation: hz 2.4s ease-in-out infinite; }
+@keyframes hz { 50% { fill-opacity: .1; } }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Selecting a vehicle: the detail slides in so the change is obvious after the auto-scroll. */
+.detail-in { animation: detail-in .45s ease-out both; }
+@keyframes detail-in { from { opacity: .25; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .detail-in { animation: none; } html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
