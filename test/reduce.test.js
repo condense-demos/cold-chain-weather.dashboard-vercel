@@ -28,8 +28,17 @@ test('driver alerts are de-duplicated and newest first', () => {
 });
 
 test('fleet record sets summary and pipeline info', () => {
-  const s = reduce(null, [{ recordType: 'fleet', ts: '2026-12-07T12:00:00Z', avgRiskScore: 20, vehiclesAtRisk: 1, pipeline: { version: '1.0.0', ruleSet: '1.0.0' } }]);
+  const s = reduce(null, [{ recordType: 'fleet', ts: '2026-12-07T12:00:00Z', avgRiskScore: 20, vehiclesAtRisk: 1, pipeline: { version: '1.0.0', ruleSet: '1.0.0' } }], Date.parse('2026-12-07T12:00:30Z'));
   assert.equal(s.fleet.avgRiskScore, 20);
   assert.equal(s.pipeline.ruleSet, '1.0.0');
   assert.equal(s.fleetHistory.length, 1);
+});
+
+test('stale vehicles and old alerts are dropped after the retention window', () => {
+  const t0 = Date.parse('2026-12-07T12:00:00Z');
+  const alert = (id, ts) => ({ recordType: 'driver-alert', alertId: id, ts });
+  let s = reduce(null, [veh('OLD', 10, 5), alert('a1', '2026-12-07T12:00:00Z')], t0);
+  s = reduce(s, [veh('NEW', 10, 5), alert('a2', '2026-12-07T13:29:00Z')], t0 + 90 * 60000);
+  assert.deepEqual(Object.keys(s.vehicles), ['NEW']);
+  assert.deepEqual(s.alerts.map((a) => a.alertId), ['a2']);
 });

@@ -24,5 +24,5 @@ export async function loadState() {
 
 export async function saveState(state) {
   if (!usingRedis) { globalThis.__cwState = state; return; }
-  await redis(['SET', KEY, JSON.stringify(state), 'EX', '86400']);
+  await redis(['SET', KEY, JSON.stringify(state), 'EX', String(Math.max(60, Math.round(Number(process.env.DATA_RETENTION_MIN || 60) * 60)))]);
 }
